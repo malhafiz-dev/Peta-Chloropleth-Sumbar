@@ -1,0 +1,22 @@
+const ipmData = [
+  { kota: "Kepulauan Mentawai", ipm : 65.79 },
+  { kota: "Pesisir Selatan", ipm : 72.24 },
+  { kota: "Solok", ipm : 71.92 },
+  { kota: "Sijunjung", ipm : 72.30 },
+  { kota: "Tanah Datar", ipm : 75.57 },
+  { kota: "Padang Pariaman", ipm : 74.54 },
+  { kota: "Agam", ipm : 74.44 },
+  { kota: "Lima Puluh Kota", ipm : 72.05 },
+  { kota: "Pasaman", ipm : 69.85 },
+  { kota: "Solok Selatan", ipm : 72.24 },
+  { kota: "Dharmasraya", ipm : 73.87 },
+  { kota: "Pasaman Barat", ipm : 72.03 },
+  { kota: "Kota Padang", ipm : 83.98 },
+  { kota: "Kota Solok", ipm : 79.66 },
+  { kota: "Kota SawahLunto", ipm : 75.91 },
+  { kota: "Kota Padang Panjang", ipm : 79.76 },
+  { kota: "Kota Bukittinggi", ipm : 81.88 },
+  { kota: "Kota Payakumbuh", ipm : 80.14 },
+  { kota: "Kota Pariaman", ipm : 79.76 },
+  { kota: "Provinsi Sumatera Barat", ipm : 75.64 }
+];

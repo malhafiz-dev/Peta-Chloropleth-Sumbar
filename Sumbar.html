@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Peta Choropleth Sumbar</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+
+  <!-- Data -->
+  <script src="sumatera_barat.js"></script>
+  <script src="Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten_Kota, 2024.js"></script>
+  <script src="Angka Harapan Lama Sekolah (HLS) Menurut Jenis Kelamin dan Kabupaten_Kota ,2024.js"></script>
+  <script src="Gini Ratio Menurut Kabupaten_Kota di Sumatera Barat, 2024.js"></script>
+  <script src="Pengeluaran Per Kapita.js"></script>
+  <script src="Rata-Rata Lama Sekolah.js"></script>
+  <script src="Umur Harapan Hidup saat Lahir.js"></script>
+  <script src="Indeks Pembangunan Manusia.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+    }
+
+    #map {
+      height: 100vh;
+    }
+
+    #controlPanel {
+      position: absolute;
+      top: 80px;
+      right: 10px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    #selector,
+    .info,
+    #legendContainer .legend {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 8px 12px;
+      font: 14px Arial, sans-serif;
+      border-radius: 5px;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+      line-height: 1.5em;
+    }
+
+    #selector select {
+      margin-left: 6px;
+      padding: 2px 4px;
+      font: 14px Arial, sans-serif;
+    }
+
+    .legend i {
+      width: 18px;
+      height: 18px;
+      float: left;
+      margin-right: 8px;
+      opacity: 0.7;
+    }
+
+    .info {
+      white-space: nowrap;
+      max-width: 280px;
+    }
+
+    #backButton {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1000;
+      background: white;
+      padding: 6px 12px;
+      border-radius: 5px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+      font: 14px Arial, sans-serif;
+      cursor: pointer;
+      display: none;
+    }
+
+    .subdistrict-label {
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 3px;
+      padding: 2px 6px;
+      font-weight: bold;
+      font-size: 12px;
+      color: #333;
+      text-align: center;
+      pointer-events: none;
+      /* Supaya tooltip tidak menangkap event mouse */
+    }
+  </style>
+</head>
+
+<body>
+  <div id="map"></div>
+
+  <!-- Kontrol kanan atas -->
+  <div id="controlPanel">
+    <div id="selector">
+      Data:
+      <select id="dataType">
+        <option value="tpt">Tingkat Pengangguran Terbuka (%)</option>
+        <option value="gini">Gini Ratio</option>
+        <option value="hls">Harapan Lama Sekolah (AVG)</option>
+        <option value="pkp">Pengeluaran Per Kapita</option>
+        <option value="rls">Rata-Rata Lama Sekolah</option>
+        <option value="uhh">Umur Harapan Hidup</option>
+        <option value="ipm">Indeks Pembangunan Manusia</option>
+      </select>
+    </div>
+
+    <div id="legendContainer"></div>
+  </div>
+
+  <div id="backButton">⬅ Kembali ke Kabupaten</div>
+
+  <script>
+    const map = L.map("map").setView([-0.95, 100.35], 8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    let currentType = "tpt";
+    let currentHoveredLayer = null;
+    let districtLayer, subdistrictLayer;
+
+    const dataSelect = document.getElementById("dataType");
+    const backButton = document.getElementById("backButton");
+
+    dataSelect.addEventListener("change", () => {
+      currentType = dataSelect.value;
+      resetToDistrict();
+      updateLegend();
+    });
+
+    backButton.onclick = resetToDistrict;
+
+    function getValue(kota) {
+      kota = kota.toLowerCase();
+      if (currentType === "tpt") {
+        const d = tptData.find(d => d.kota.toLowerCase() === kota);
+        return d?.tpt ?? null;
+      } else if (currentType === "gini") {
+        const d = giniRatioData.find(d => d.kota.toLowerCase() === kota);
+        return d?.gini ?? null;
+      } else if (currentType === "hls") {
+        const d = hlsData.find(d => d.kota.toLowerCase() === kota);
+        return d ? (d.hlsLaki + d.hlsPerempuan) / 2 : null;
+      } else if (currentType === "pkp") {
+        const d = pkpData.find(d => d.kota.toLowerCase() === kota);
+        return d ? (d.pkpLaki + d.pkpPerempuan) / 2 : null;
+      } else if (currentType === "rls") {
+        const d = rlsData.find(d => d.kota.toLowerCase() === kota);
+        return d ? (d.rlsLaki + d.rlsPerempuan) / 2 : null;
+      } else if (currentType === "uhh") {
+        const d = uhhData.find(d => d.kota.toLowerCase() === kota);
+        return d ? (d.uhhLaki + d.uhhPerempuan) / 2 : null;
+      } else if (currentType === "ipm") {
+        const d = ipmData.find(d => d.kota.toLowerCase() === kota);
+        return d?.ipm ?? null;
+      } 
+    }
+
+    function getColor(value) {
+      if (currentType === "tpt") {
+        return value > 8 ? '#800026' : value > 6 ? '#BD0026' : value > 4 ? '#E31A1C' : value > 2 ? '#FC4E2A' : '#FFEDA0';
+      } else if (currentType === "gini") {
+        return value > 0.3 ? '#BD0026' : value > 0.25 ? '#E31A1C' : '#FFEDA0';
+      } else if (currentType === "hls") {
+        return value > 16 ? '#084081' : value > 14 ? '#2B8CBE' : value > 12 ? '#7BCCC4' : '#A8DDB5';
+      } else if (currentType === "pkp") {
+        return value > 16000 ? '#2B8CBE' : value > 12000 ? '#74C476' : value > 8000 ? '#A8DDB5' : '#EDF8E9';
+      } else if (currentType === "rls") {
+        return value > 10 ? '#3F007D' : value > 9 ? '#54278F' : value > 8 ? '#756BB1' : '#9E9AC8';
+      } else if (currentType === "uhh") {
+        return value > 80 ? '#2CA25F' : value > 75 ? '#66C2A4' : value > 70 ? '#99D8C9' : '#E5F5F9';
+      } else if (currentType === "ipm") {
+        return value > 80 ? '#2C7FB8' : value > 75 ? '#41B6C4' : value > 70 ? '#A1DAB4' : '#FFFFCC';
+      }
+    }
+
+    const info = L.control();
+    info.onAdd = function () {
+      this._div = L.DomUtil.create("div", "info");
+      this.update();
+      return this._div;
+    };
+    info.update = function (props) {
+      if (!props) return this._div.innerHTML = "Arahkan ke wilayah";
+
+      // Jika ada properti sub_district, tampilkan itu, kalau tidak tampilkan district
+      const nama = props.sub_district || props.district;
+      const val = getValue(nama);
+
+      this._div.innerHTML = `<b>${nama}</b><br>Nilai: ${val ?? 'N/A'}`;
+    };
+
+    info.addTo(map);
+
+    function highlightFeature(e, layerGroup) {
+      if (currentHoveredLayer) layerGroup.resetStyle(currentHoveredLayer);
+      const layer = e.target;
+      layer.setStyle({ weight: 3, color: "black", fillOpacity: 1 });
+      currentHoveredLayer = layer;
+      info.update(layer.feature.properties);
+    }
+
+    function resetHighlight(e, layerGroup) {
+      layerGroup.resetStyle(e.target);
+      currentHoveredLayer = null;
+      info.update();
+    }
+
+    function resetToDistrict() {
+      if (subdistrictLayer) {
+        map.removeLayer(subdistrictLayer);
+        subdistrictLayer = null;
+      }
+      if (districtLayer) {
+        map.removeLayer(districtLayer);
+        districtLayer = null;
+      }
+      backButton.style.display = "none";
+      showDistricts();
+      updateLegend();
+    }
+
+    function showDistricts() {
+      const grouped = {};
+      sumbarGeojson.features.forEach(f => {
+        const dist = f.properties.district;
+        if (!grouped[dist]) grouped[dist] = [];
+        grouped[dist].push(turf.clone(f));
+      });
+
+      function showSubdistricts(districtName) {
+        if (districtLayer) map.removeLayer(districtLayer);
+        if (subdistrictLayer) map.removeLayer(subdistrictLayer);
+
+        const subs = sumbarGeojson.features.filter(f => f.properties.district === districtName);
+
+        subdistrictLayer = L.geoJSON(subs, {
+          style: f => ({
+            fillColor: "#fdbb84",
+            weight: 1,
+            color: "white",
+            fillOpacity: 0.5
+          }),
+          onEachFeature: (feature, layer) => {
+            layer.on({
+              mouseover: e => highlightFeature(e, subdistrictLayer),
+              mouseout: e => resetHighlight(e, subdistrictLayer)
+            });
+            // Tooltip HANYA saat hover
+            layer.bindTooltip(feature.properties.sub_district, {
+              direction: "center",
+              className: "subdistrict-label",
+              sticky: true
+            });
+          }
+        }).addTo(map);
+
+        map.fitBounds(subdistrictLayer.getBounds());
+        backButton.style.display = "block";
+      }
+
+      const features = [];
+      for (const [district, parts] of Object.entries(grouped)) {
+        let merged = parts[0];
+        for (let i = 1; i < parts.length; i++) {
+          try {
+            merged = turf.union(merged, parts[i]);
+          } catch (err) {
+            console.warn(`Union gagal untuk ${district}`);
+            continue;
+          }
+        }
+        merged.properties = { district };
+        features.push(merged);
+      }
+
+      districtLayer = L.geoJSON(features, {
+        style: f => {
+          const val = getValue(f.properties.district);
+          return {
+            fillColor: getColor(val),
+            weight: 1,
+            color: "white",
+            fillOpacity: 0.7
+          };
+        },
+        onEachFeature: (f, l) => {
+          l.on({
+            mouseover: e => highlightFeature(e, districtLayer),
+            mouseout: e => resetHighlight(e, districtLayer),
+            click: () => showSubdistricts(f.properties.district)
+          });
+        }
+      }).addTo(map);
+    }
+
+    function showSubdistricts(districtName) {
+      if (districtLayer) map.removeLayer(districtLayer);
+      if (subdistrictLayer) map.removeLayer(subdistrictLayer);
+
+      const subs = sumbarGeojson.features.filter(f => f.properties.district === districtName);
+      subdistrictLayer = L.geoJSON(subs, {
+        style: f => ({
+          fillColor: "#fdbb84",
+          weight: 1,
+          color: "white",
+          fillOpacity: 0.5
+        }),
+        onEachFeature: (f, l) => {
+          l.on({
+            mouseover: e => highlightFeature(e, subdistrictLayer),
+            mouseout: e => resetHighlight(e, subdistrictLayer)
+          });
+        }
+      }).addTo(map);
+
+      map.fitBounds(subdistrictLayer.getBounds());
+      backButton.style.display = "block";
+    }
+
+    // Legend Control
+    const legend = L.control({ position: "bottomright" });
+    legend.onAdd = function () {
+      const div = L.DomUtil.create("div", "legend");
+      let grades = [];
+
+      if (currentType === "tpt") grades = [0, 2, 4, 6, 8];
+      else if (currentType === "gini") grades = [0, 0.2, 0.25, 0.3];
+      else if (currentType === "hls") grades = [10, 12, 14, 16];
+      else if (currentType === "pkp") grades = [6000, 8000, 12000, 16000];
+      else if (currentType === "rls") grades = [7, 8, 9, 10];
+      else if (currentType === "uhh") grades = [65, 70, 75, 80, 85];
+      else if (currentType === "ipm") grades = [65, 70, 75, 80, 85];
+
+      div.innerHTML += `<h4>${getLegendTitle()}</h4>`;
+      for (let i = 0; i < grades.length; i++) {
+        const from = grades[i];
+        const to = grades[i + 1];
+        const color = getColor(from + 0.01);
+        const label = to ? `${from}–${to}` : `${from}+`;
+        div.innerHTML += `<i style="background:${color}"></i> ${label}<br>`;
+      }
+      return div;
+    };
+
+    function getLegendTitle() {
+      if (currentType === "tpt") return "TPT (%)";
+      if (currentType === "gini") return "Gini Ratio";
+      if (currentType === "hls") return "HLS";
+      if (currentType === "pkp") return "PKP (AVG)";
+      if (currentType === "rls") return "RLS (AVG)";
+      if (currentType === "uhh") return "UHP";
+      if (currentType === "ipm") return "IPM";
+
+      return "Legenda";
+    }
+
+    function updateLegend() {
+      legend.remove();
+
+      // Hapus semua anak dalam legendContainer
+      const container = document.getElementById("legendContainer");
+      while (container.firstChild) {
+        container.removeChild(container.firstChild);
+      }
+
+      // Tambah legend baru
+      legend.addTo(map);
+
+      // Pindahkan legend DOM ke dalam container
+      const legendEl = document.querySelector(".legend");
+      if (legendEl) container.appendChild(legendEl);
+    }
+
+    showDistricts();
+    updateLegend();
+  </script>
+</body>
+
+</html>

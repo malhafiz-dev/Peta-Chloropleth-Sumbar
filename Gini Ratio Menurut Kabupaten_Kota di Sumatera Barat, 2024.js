@@ -1,0 +1,22 @@
+const giniRatioData = [
+  { kota: "Sumatera Barat", gini: 0.283 },
+  { kota: "Kepulauan Mentawai", gini: 0.267 },
+  { kota: "Pesisir Selatan", gini: 0.224 },
+  { kota: "Solok", gini: 0.241 },
+  { kota: "Sijunjung", gini: 0.239 },
+  { kota: "Tanah Datar", gini: 0.258 },
+  { kota: "Padang Pariaman", gini: 0.253 },
+  { kota: "Agam", gini: 0.249 },
+  { kota: "Lima Puluh Kota", gini: 0.22 },
+  { kota: "Pasaman", gini: 0.217 },
+  { kota: "Solok Selatan", gini: 0.313 },
+  { kota: "Dharmasraya", gini: 0.233 },
+  { kota: "Pasaman Barat", gini: 0.24 },
+  { kota: "Kota Padang", gini: 0.324 },
+  { kota: "Kota Solok", gini: 0.251 },
+  { kota: "Kota Sawahlunto", gini: 0.299 },
+  { kota: "Kota Padang Panjang", gini: 0.266 },
+  { kota: "Kota Bukittinggi", gini: 0.272 },
+  { kota: "Kota Payakumbuh", gini: 0.313 },
+  { kota: "Kota Pariaman", gini: 0.281 }
+];

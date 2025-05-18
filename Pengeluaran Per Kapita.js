@@ -1,0 +1,22 @@
+const pkpData = [
+  { kota: "Kepulauan Mentawai", pkpLaki: 10522.00, pkpPerempuan: 6553.00 },
+  { kota: "Pesisir Selatan", pkpLaki: 13720.00, pkpPerempuan: 9497.00 },
+  { kota: "Solok", pkpLaki: 15292.00, pkpPerempuan: 10533.00 },
+  { kota: "Sijunjung", pkpLaki: 17156.00, pkpPerempuan: 10275.00 },
+  { kota: "Tanah Datar", pkpLaki: 13569.00, pkpPerempuan: 10436.00 },
+  { kota: "Padang Pariaman", pkpLaki: 17359.00, pkpPerempuan: 10467.00 },
+  { kota: "Agam", pkpLaki: 13447.00, pkpPerempuan: 9858.00 },
+  { kota: "Lima Puluh Kota", pkpLaki: 14661.00, pkpPerempuan: 10032.00 },
+  { kota: "Pasaman", pkpLaki: 13101.00, pkpPerempuan: 7698.00 },
+  { kota: "Solok Selatan", pkpLaki: 14891.00, pkpPerempuan: 9979.00 },
+  { kota: "Dharmasraya", pkpLaki: 18904.00, pkpPerempuan: 8157.00 },
+  { kota: "Pasaman Barat", pkpLaki: 14479.00, pkpPerempuan: 7023.00 },
+  { kota: "Kota Padang", pkpLaki: 22880.00, pkpPerempuan: 13899.00 },
+  { kota: "Kota Solok", pkpLaki: 16357.00, pkpPerempuan: 11982.00 },
+  { kota: "Kota Sawahlunto", pkpLaki: 15306.00, pkpPerempuan: 10464.00 },
+  { kota: "Kota Padang Panjang", pkpLaki: 12642.00, pkpPerempuan: 9957.00 },
+  { kota: "Kota Bukittinggi", pkpLaki: 15289.00, pkpPerempuan: 13474.00 },
+  { kota: "Kota Payakumbuh", pkpLaki: 16057.00, pkpPerempuan: 13744.00 },
+  { kota: "Kota Pariaman", pkpLaki: 15444.00, pkpPerempuan: 12697.00 },
+  { kota: "Provinsi Sumatera Barat", pkpLaki: 16416.00, pkpPerempuan: 10510.00 }
+];

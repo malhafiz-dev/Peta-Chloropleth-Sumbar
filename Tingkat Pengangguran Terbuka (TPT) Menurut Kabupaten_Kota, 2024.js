@@ -1,0 +1,22 @@
+﻿const tptData = [
+  { kota: "Kepulauan Mentawai", tpt: 1.44 },
+  { kota: "Pesisir Selatan", tpt: 5.06 },
+  { kota: "Solok", tpt: 4.91 },
+  { kota: "Sijunjung", tpt: 4.73 },
+  { kota: "Tanah Datar", tpt: 5.3 },
+  { kota: "Padang Pariaman", tpt: 6.59 },
+  { kota: "Agam", tpt: 4.73 },
+  { kota: "Lima Puluh Kota", tpt: 3.68 },
+  { kota: "Pasaman", tpt: 5.25 },
+  { kota: "Solok Selatan", tpt: 2.3 },
+  { kota: "Dharmasraya", tpt: 6.02 },
+  { kota: "Pasaman Barat", tpt: 6.34 },
+  { kota: "Kota Padang", tpt: 9.88 },
+  { kota: "Kota Solok", tpt: 3.62 },
+  { kota: "Kota Sawahlunto", tpt: 5.55 },
+  { kota: "Kota Padang Panjang", tpt: 4.94 },
+  { kota: "Kota Bukittinggi", tpt: 4.72 },
+  { kota: "Kota Payakumbuh", tpt: 4.87 },
+  { kota: "Kota Pariaman", tpt: 5.32 },
+  { kota: "Sumatera Barat", tpt: 5.75 }
+];

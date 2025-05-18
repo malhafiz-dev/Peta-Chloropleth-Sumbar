@@ -1,0 +1,22 @@
+const hlsData = [
+  { kota: "Kepulauan Mentawai", hlsLaki: 13.14, hlsPerempuan: 12.84 },
+  { kota: "Pesisir Selatan", hlsLaki: 13.36, hlsPerempuan: 14.19 },
+  { kota: "Solok", hlsLaki: 12.91, hlsPerempuan: 14.16 },
+  { kota: "Sijunjung", hlsLaki: 12.47, hlsPerempuan: 13.67 },
+  { kota: "Tanah Datar", hlsLaki: 14.34, hlsPerempuan: 15.33 },
+  { kota: "Padang Pariaman", hlsLaki: 13.88, hlsPerempuan: 15.07 },
+  { kota: "Agam", hlsLaki: 13.84, hlsPerempuan: 14.86 },
+  { kota: "Lima Puluh Kota", hlsLaki: 13.14, hlsPerempuan: 13.91 },
+  { kota: "Pasaman", hlsLaki: 13.15, hlsPerempuan: 14.26 },
+  { kota: "Solok Selatan", hlsLaki: 12.83, hlsPerempuan: 13.71 },
+  { kota: "Dharmasraya", hlsLaki: 12.52, hlsPerempuan: 13.23 },
+  { kota: "Pasaman Barat", hlsLaki: 13.25, hlsPerempuan: 14.32 },
+  { kota: "Kota Padang", hlsLaki: 16.37, hlsPerempuan: 16.91 },
+  { kota: "Kota Solok", hlsLaki: 14.02, hlsPerempuan: 14.81 },
+  { kota: "Kota Sawahlunto", hlsLaki: 13.67, hlsPerempuan: 14.42 },
+  { kota: "Kota Padang Panjang", hlsLaki: 15.13, hlsPerempuan: 16.07 },
+  { kota: "Kota Bukittinggi", hlsLaki: 14.79, hlsPerempuan: 15.53 },
+  { kota: "Kota Payakumbuh", hlsLaki: 14.23, hlsPerempuan: 14.96 },
+  { kota: "Kota Pariaman", hlsLaki: 14.75, hlsPerempuan: 15.46 },
+  { kota: "Sumatera Barat", hlsLaki: 13.81, hlsPerempuan: 14.86 }
+];
