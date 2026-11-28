@@ -40,6 +40,7 @@ Nilai HLS, PKP, RLS, dan UHH dihitung sebagai rata-rata nilai laki-laki dan pere
 
 ```text
 Peta-Chloropleth-Sumbar/
+├── index.html
 ├── Sumbar.html
 ├── Sumatera_Barat.js
 ├── Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten_Kota, 2024.js
@@ -54,6 +55,7 @@ Peta-Chloropleth-Sumbar/
 ```
 
 - `Sumbar.html` berisi struktur antarmuka, konfigurasi peta, gaya, dan logika choropleth.
+- `index.html` mengarahkan pengunjung dari URL utama ke aplikasi.
 - `Sumatera_Barat.js` berisi GeoJSON kecamatan beserta atribut provinsi, Kabupaten/Kota, dan kecamatan.
 - File-file indikator berisi data 2024 dalam bentuk array JavaScript.
 
@@ -84,7 +86,7 @@ cd Peta-Chloropleth-Sumbar
 python -m http.server 8000
 ```
 
-Buka `http://localhost:8000/Sumbar.html` di browser.
+Buka `http://localhost:8000/` atau `http://localhost:8000/Sumbar.html` di browser.
 
 ### Menggunakan Node.js
 
