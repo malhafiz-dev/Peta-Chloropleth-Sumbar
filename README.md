@@ -49,6 +49,7 @@ Peta-Chloropleth-Sumbar/
 ├── Rata-Rata Lama Sekolah.js
 ├── Umur Harapan Hidup saat Lahir.js
 ├── Indeks Pembangunan Manusia.js
+├── run-app.bat
 └── README.md
 ```
 
@@ -59,6 +60,22 @@ Peta-Chloropleth-Sumbar/
 ## Cara Menjalankan
 
 Disarankan menjalankan proyek melalui server lokal agar seluruh file JavaScript dapat dimuat dengan stabil.
+
+### Menggunakan Script Windows
+
+Di Windows, klik dua kali `run-app.bat` atau jalankan dari Command Prompt:
+
+```bat
+run-app.bat
+```
+
+Script akan:
+
+- Mendeteksi Python yang tersedia.
+- Menjalankan server lokal pada port `8000`.
+- Membuka `http://localhost:8000/Sumbar.html` secara otomatis di browser.
+
+Tekan `Ctrl+C` pada jendela terminal untuk menghentikan server.
 
 ### Menggunakan Python
 

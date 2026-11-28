@@ -10,7 +10,7 @@
   <script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
 
   <!-- Data -->
-  <script src="sumatera_barat.js"></script>
+  <script src="Sumatera_Barat.js"></script>
   <script src="Tingkat Pengangguran Terbuka (TPT) Menurut Kabupaten_Kota, 2024.js"></script>
   <script src="Angka Harapan Lama Sekolah (HLS) Menurut Jenis Kelamin dan Kabupaten_Kota ,2024.js"></script>
   <script src="Gini Ratio Menurut Kabupaten_Kota di Sumatera Barat, 2024.js"></script>
@@ -22,6 +22,22 @@
   <style>
     body {
       margin: 0;
+    }
+
+    #appTitle {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      margin: 0;
+      padding: 8px 16px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 5px;
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.2);
+      color: #333;
+      font: bold 18px Arial, sans-serif;
+      white-space: nowrap;
     }
 
     #map {
@@ -99,6 +115,7 @@
 
 <body>
   <div id="map"></div>
+  <h1 id="appTitle">Peta Choropleth Sumatera Barat</h1>
 
   <!-- Kontrol kanan atas -->
   <div id="controlPanel">
